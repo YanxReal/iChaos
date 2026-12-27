@@ -1,0 +1,18 @@
+# iChaos
+
+> iChaos is an independent macOS app that signs, installs, renews and organizes iOS apps on iPhone, iPad and Apple silicon Macs. It combines Xcode automatic signing, local and remote Anisette, Ad-hoc and Normal Install, preserved entitlements, sponsor-only JIT with a built-in SideJITServer / JITStreamer 2.0 local server, an AltStore/SideStore-compatible source browser and a companion tweak for LiveContainer.
+
+iChaos runs on macOS 14 or later on Apple silicon Macs and can target connected iPhone and iPad devices or the Mac itself as a «Designed for iPad» app. A free Apple account supports up to 3 active apps, 10 new App IDs every 7 days and 7-day provisioning profiles, renewed automatically when 3 days or less remain. JIT for sideloaded apps requires an active verified sponsor account, a physical iPhone or iPad on iOS/iPadOS 17.4 or later and apps signed with get-task-allow. Normal use requires no iChaos account; sponsorship is optional and unlocks the JIT features. The interface is available in English and Spanish. Source code is private; downloads and the Sparkle update feed are public.
+
+## Links
+
+- [Website](https://yanxreal.github.io/iChaos/): Official site with features, signing methods, compatibility and download
+- [GitHub repository](https://github.com/YanxReal/iChaos): Public releases, README and Sparkle update feed
+- [Releases](https://github.com/YanxReal/iChaos/releases): Download the latest build and release history
+- [Issues](https://github.com/YanxReal/iChaos/issues): Report bugs and request features
+- [Sponsor](https://github.com/sponsors/YanxReal): Support development on GitHub Sponsors
+- [Patreon](https://www.patreon.com/YanxReal): Support development on Patreon
+
+## Author
+
+- [Yanx](https://github.com/YanxReal): Independent software developer

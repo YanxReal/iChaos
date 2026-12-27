@@ -1,0 +1,133 @@
+name: Release iChaos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout public releases repo
+        uses: actions/checkout@v4
+        with:
+          path: public
+          token: ${{ github.token }}
+
+      - name: Checkout private source
+        uses: actions/checkout@v4
+        with:
+          repository: YanxReal/iChaos-source
+          ref: main
+          path: source
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+
+      - name: Set up Rust stable
+        run: |
+          rustup toolchain install stable --profile minimal --no-self-update
+          rustup default stable
+          rustc --version
+          cargo --version
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Build iChaos
+        run: |
+          set -euo pipefail
+          bash source/Scripts/build_all.sh
+          codesign --verify --deep --strict --verbose=2 source/iChaos.app
+
+      - name: Prepare release metadata and notes
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APP="source/iChaos.app"
+          INFO="$APP/Contents/Info.plist"
+          VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$INFO")"
+          BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$INFO")"
+          TAG="v${VERSION}"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists in $GITHUB_REPOSITORY" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/release"
+          python3 source/Scripts/extract_release_notes.py "$VERSION" source/CHANGELOG.md "$RUNNER_TEMP/release/notes.md"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build=$BUILD" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "iChaos $VERSION (build $BUILD) -> $TAG"
+
+      - name: Create ZIP, DMG, EdDSA signature and appcast item
+        env:
+          SPARKLE_PRIVATE_KEY_BASE64: ${{ secrets.SPARKLE_PRIVATE_KEY_BASE64 }}
+          SPARKLE_TOOLS_DIR: ${{ runner.temp }}/sparkle-tools
+        run: |
+          set -euo pipefail
+          umask 077
+          KEY_FILE="$RUNNER_TEMP/sparkle-ed-key"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          python3 -c 'import base64, os, sys; open(sys.argv[1], "wb").write(base64.b64decode(os.environ["SPARKLE_PRIVATE_KEY_BASE64"]))' "$KEY_FILE"
+          umask 022
+          SPARKLE_ED_KEY_FILE="$KEY_FILE" bash source/Scripts/release_update.sh \
+            --app source/iChaos.app \
+            --appcast public/appcast.xml \
+            --output-dir "$RUNNER_TEMP/release" \
+            --repo "$GITHUB_REPOSITORY" \
+            --tag "${{ steps.meta.outputs.tag }}" \
+            --notes-file "$RUNNER_TEMP/release/notes.md"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          BUILD: ${{ steps.meta.outputs.build }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" \
+            "$RUNNER_TEMP/release/iChaos-${VERSION}-${BUILD}.zip" \
+            "$RUNNER_TEMP/release/iChaos-${VERSION}-${BUILD}.dmg" \
+            "$RUNNER_TEMP/release/iChaos-${VERSION}-${BUILD}.dmg.sha256" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "iChaos $VERSION ($BUILD)" \
+            --notes-file "$RUNNER_TEMP/release/notes.md"
+
+      - name: Commit appcast
+        run: |
+          set -euo pipefail
+          cd public
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- appcast.xml
+          if git diff --cached --quiet -- appcast.xml; then
+            echo "appcast.xml unchanged"
+            exit 0
+          fi
+          git commit -m "release: iChaos ${{ steps.meta.outputs.tag }} (build ${{ steps.meta.outputs.build }})"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Push failed (attempt $attempt); rebasing on latest main and retrying…" >&2
+              git fetch origin main
+              git rebase origin/main
+            fi
+          done
+          echo "Could not publish appcast.xml after 3 attempts" >&2
+          exit 1

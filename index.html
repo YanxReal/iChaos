@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070914">
+  <title data-i18n="meta.title">iChaos — Your iOS apps, always ready on iPhone, iPad and Mac</title>
+  <meta name="description" content="iChaos makes signing, installing and renewing iOS apps effortless on iPhone, iPad and Mac — with preserved entitlements, sponsor JIT, a local JIT server and a powerful LiveContainer companion." data-i18n-attr="content:meta.description">
+  <link rel="canonical" href="https://yanxreal.github.io/iChaos/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="iChaos">
+  <meta property="og:title" content="iChaos — Your iOS apps, always ready on iPhone, iPad and Mac" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="iChaos makes signing, installing and renewing iOS apps effortless on iPhone, iPad and Mac — with preserved entitlements, sponsor JIT, a local JIT server and a powerful LiveContainer companion." data-i18n-attr="content:meta.description">
+  <meta property="og:locale" content="en_US" data-i18n-attr="content:meta.ogLocale">
+  <meta property="og:url" content="https://yanxreal.github.io/iChaos/">
+  <meta property="og:image" content="https://yanxreal.github.io/iChaos/assets/screenshots/install.webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="905">
+  <meta property="og:image:alt" content="The iChaos Install screen on macOS." data-i18n-attr="content:meta.imageAlt">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iChaos — Your iOS apps, always ready on iPhone, iPad and Mac" data-i18n-attr="content:meta.title">
+  <meta name="twitter:description" content="iChaos makes signing, installing and renewing iOS apps effortless on iPhone, iPad and Mac — with preserved entitlements, sponsor JIT, a local JIT server and a powerful LiveContainer companion." data-i18n-attr="content:meta.description">
+  <meta name="twitter:image" content="https://yanxreal.github.io/iChaos/assets/screenshots/install.webp">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/screenshots/install.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "iChaos",
+      "description": "iChaos makes signing, installing and renewing iOS apps effortless on iPhone, iPad and Apple silicon Mac — with preserved entitlements, sponsor JIT, a local JIT server and a LiveContainer companion.",
+      "operatingSystem": "macOS 14+",
+      "applicationCategory": "DeveloperApplication",
+      "url": "https://yanxreal.github.io/iChaos/",
+      "downloadUrl": "https://github.com/YanxReal/iChaos/releases/latest",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2c-.3 0-.7-.1-.9-.4C7.4 16.4 4 13.5 4 9.6 4 7 6 5 8.5 5c1.4 0 2.7.6 3.5 1.8C12.8 5.6 14.1 5 15.5 5 18 5 20 7 20 9.6c0 3.9-3.4 6.8-7.1 10.2-.2.3-.6.4-.9.4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-xcode" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6Z"/><path d="m4 17 3 3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8m-3 3 3 3m-6 0 2 2"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4m0 0-5 4.5m5-4.5 5 4.5"/></symbol>
+    <symbol id="i-books" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15 5.5l4-1 2.5 14-4 1z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 24 24"><path d="m12 3 2.4 1.8 3 .2 1 2.8 2.4 1.8-1 2.8.3 3-2.7 1.3L15.8 20 13 19.2 10.2 20 8.2 17.7 5.5 16.4l.3-3-1-2.8L7.2 8.8l1-2.8 3-.2L12 3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15m0 5v-5h5M4 12a8 8 0 0 1 13.7-5.6L20 9m0-5v5h-5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9 9 0 0 1 12 0M9.5 16a4 4 0 0 1 5 0M12 19.5h.01"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5m0 0-6 6m6-6 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-heart-hands" viewBox="0 0 24 24"><path d="M12 9.5 10.7 8.2a2.2 2.2 0 0 1 3.1-3.1l.2.2.2-.2a2.2 2.2 0 0 1 3.1 3.1L12 13.5l-1-1M4 20v-6a2 2 0 0 1 2-2h1m13 8v-6a2 2 0 0 0-2-2h-1"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="iChaos home" data-i18n-attr="aria-label:brand.home">
+        <img src="assets/icon-256.png" width="38" height="38" alt="">
+        <span>iChaos</span>
+      </a>
+
+      <nav aria-label="Primary" data-i18n-attr="aria-label:nav.label">
+        <button class="menu-button" type="button" popovertarget="primary-menu" popovertargetaction="toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Open navigation" data-i18n-attr="aria-label:nav.open">
+          <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+          <span data-i18n="nav.menu">Menu</span>
+        </button>
+        <ul id="primary-menu" class="site-nav" popover="auto">
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#screens" data-i18n="nav.screens">Screenshots</a></li>
+          <li><a href="#signing" data-i18n="nav.signing">Signing</a></li>
+          <li><a href="#download" data-i18n="nav.download">Download</a></li>
+          <li><a href="#support" data-i18n="nav.support">Support</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--small header-cta" href="#download" data-i18n="nav.cta">Download</a>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+          <button class="lang-item" type="button" data-set-locale="en" lang="en" aria-pressed="true">EN</button>
+          <button class="lang-item" type="button" data-set-locale="es" lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+        <span class="dot-texture"></span>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Your iOS apps, always ready</span>
+          </p>
+          <h1 id="hero-title">
+            <span data-i18n="hero.title1">Sign. Install.</span>
+            <span class="grad" data-i18n="hero.title2">Forget the rest.</span>
+          </h1>
+          <p class="lead" data-i18n="hero.lead">iChaos puts your favorite apps on your iPhone, iPad or Mac without making you wrestle with certificates, profiles or expiring signatures. Preserve permissions, enable JIT, manage apps from LiveContainer — and let renewals happen on their own.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#download">
+              <span class="btn-orb" aria-hidden="true">
+                <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+              </span>
+              <span data-i18n="hero.download">Download for macOS</span>
+            </a>
+            <a class="btn btn--ghost" href="#features">
+              <span data-i18n="hero.more">See what's inside</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#support">
+              <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>
+              <span data-i18n="hero.support">Support the project</span>
+            </a>
+          </div>
+          <ul class="pills" aria-label="Platform highlights" data-i18n-attr="aria-label:hero.pillsLabel">
+            <li class="pill" data-i18n="hero.pill1">macOS 14+</li>
+            <li class="pill" data-i18n="hero.pill2">Apple silicon</li>
+            <li class="pill" data-i18n="hero.pill3">JIT + LiveContainer</li>
+            <li class="pill" data-i18n="hero.pill4">Entitlements kept</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="orbit-wrap" aria-hidden="true"><div class="orbit-ring"></div></div>
+          <div class="stage-glass">
+            <div class="pulse-rings" aria-hidden="true"><span></span><span></span></div>
+
+            <div class="phone-mock" aria-hidden="true">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status"><span>9:41</span><svg class="ico"><use href="#i-wifi"/></svg></div>
+                <div class="phone-tiles">
+                  <span class="tile t1"></span><span class="tile t2"></span><span class="tile t3"></span>
+                  <span class="tile t4"></span><span class="tile t5"></span><span class="tile t6"></span>
+                  <span class="tile t7"></span><span class="tile t8"></span><span class="tile t9"></span>
+                </div>
+                <div class="phone-dock"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+
+            <figure class="app-window">
+              <img src="assets/screenshots/install.webp" width="1280" height="905" alt="The iChaos Install screen, with a simple three-step flow to install an app on the selected device." data-i18n-attr="alt:hero.imageAlt" fetchpriority="high" decoding="async">
+            </figure>
+
+            <div class="glass-chip chip-connected" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg><span data-i18n="hero.chipConnected">Connected</span></div>
+            <div class="glass-chip chip-devices" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="hero.chipDevices">iPhone · iPad · Mac</span></div>
+            <div class="glass-chip chip-signed" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-seal"/></svg><span data-i18n="hero.chipSigned">Ready</span></div>
+            <div class="glass-chip chip-renew" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="hero.chipRenew">Renews itself</span></div>
+            <div class="badge-check" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></div>
+            <span class="sparkle s1" aria-hidden="true">✦</span>
+            <span class="sparkle s2" aria-hidden="true">+</span>
+            <span class="sparkle s3" aria-hidden="true">✦</span>
+            <span class="sparkle s4" aria-hidden="true">+</span>
+            <span class="sparkle s5" aria-hidden="true">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="highlights">
+      <div class="wrap highlights-grid">
+        <article class="highlight">
+          <span class="feature-icon tint-blue" aria-hidden="true"><svg class="ico"><use href="#i-xcode"/></svg></span>
+          <div><strong data-i18n="highlights.1.title">Your way</strong><span data-i18n="highlights.1.body">Five ways to sign, one simple app.</span></div>
+        </article>
+        <article class="highlight">
+          <span class="feature-icon tint-violet" aria-hidden="true"><svg class="ico"><use href="#i-refresh"/></svg></span>
+          <div><strong data-i18n="highlights.2.title">Renews itself</strong><span data-i18n="highlights.2.body">Your apps keep working without you having to remember a thing.</span></div>
+        </article>
+        <article class="highlight">
+          <span class="feature-icon tint-sunset" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span>
+          <div><strong data-i18n="highlights.3.title">Yours alone</strong><span data-i18n="highlights.3.body">Accounts, keys and original entitlements stay with your apps.</span></div>
+        </article>
+        <article class="highlight">
+          <span class="feature-icon tint-mint" aria-hidden="true"><svg class="ico"><use href="#i-globe"/></svg></span>
+          <div><strong data-i18n="highlights.4.title">Speaks your language</strong><span data-i18n="highlights.4.body">Spanish and English, instantly.</span></div>
+        </article>
+      </div>
+    </div>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="features.eyebrow">Features</span></p>
+          <h2 id="features-title" data-i18n="features.title">Everything you need, without having to think about it.</h2>
+          <p data-i18n="features.lead">Everything from signing and permissions to JIT, LiveContainer and self-healing connections — designed to feel like a tap, not a project.</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon tint-blue" aria-hidden="true"><svg class="ico"><use href="#i-xcode"/></svg></span>
+            <h3 data-i18n="features.1.title">Signing, your way</h3>
+            <p data-i18n="features.1.body">Xcode automatic signing, local or remote Anisette, Ad-hoc and Normal Install — plus a built-in LAN Anisette server for SideStore. Export certificates and profiles whenever you need them.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon tint-mint" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span>
+            <h3 data-i18n="features.2.title">Permissions, preserved</h3>
+            <p data-i18n="features.2.body">Original entitlements survive every signing method. Review public permissions in a searchable catalog, choose default, on or off, edit values or supply a custom plist.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon tint-amber" aria-hidden="true"><svg class="ico"><use href="#i-bolt"/></svg></span>
+            <h3 data-i18n="features.3.title">JIT + local server</h3>
+            <p data-i18n="features.3.body">Active sponsors unlock JIT inside Apps: USB or Wi-Fi, automatic DDI download and mount, Universal/Legacy handlers, custom JS scripts and a built-in SideJITServer / JITStreamer 2.0 local server.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon tint-cyan" aria-hidden="true"><svg class="ico"><use href="#i-refresh"/></svg></span>
+            <h3 data-i18n="features.4.title">LiveContainer, supercharged</h3>
+            <p data-i18n="features.4.body">Open the redesigned dark sheet in LiveContainer to renew apps, turn the local JIT server on or off, copy its URL and UDID, request JIT for any eligible app and long-press to uninstall.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon tint-sunset" aria-hidden="true"><svg class="ico"><use href="#i-wifi"/></svg></span>
+            <h3 data-i18n="features.5.title">Self-healing connections</h3>
+            <p data-i18n="features.5.body">Restart CoreDevice, RemotePairing and usbmuxd from the sidebar without rebooting your Mac. When a network iPhone is hidden from JIT, iChaos tells you exactly what to do.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon tint-pink" aria-hidden="true"><svg class="ico"><use href="#i-books"/></svg></span>
+            <h3 data-i18n="features.6.title">A world of apps, one tap away</h3>
+            <p data-i18n="features.6.body">Browse AltStore, SideStore and LiveContainer sources, find what you want and send it straight to Install. Suggestions, search, caching and updates are built in.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon tint-blue" aria-hidden="true"><svg class="ico"><use href="#i-grid"/></svg></span>
+            <h3 data-i18n="features.7.title">Always up to date</h3>
+            <p data-i18n="features.7.body">See what's installed and when it expires at a glance, then renew one app or all of them — with automatic renewal when 3 days or less remain.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon tint-violet" aria-hidden="true"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+            <h3 data-i18n="features.8.title">Beautiful outside, ready inside</h3>
+            <p data-i18n="features.8.body">A native Mac app with menu-bar and Dock access, background operation and automatic updates, so you're always on the latest version without hunting around.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon tint-cyan" aria-hidden="true"><svg class="ico"><use href="#i-key"/></svg></span>
+            <h3 data-i18n="features.9.title">Private by default</h3>
+            <p data-i18n="features.9.body">Team IDs stay masked until you reveal them, build outputs strip local paths and sponsor sessions are encrypted for this Mac. No ads, no tracking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section--signing" id="signing" aria-labelledby="signing-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="signing.eyebrow">Ways to sign</span></p>
+          <h2 id="signing-title" data-i18n="signing.title">However you like it.</h2>
+          <p data-i18n="signing.lead">Three ways to sign in with Apple, plus two shortcuts for when you just want to get going. Switch whenever you like — each keeps its own space.</p>
+        </header>
+
+        <div class="method-grid">
+          <article class="method-card method-card--blue">
+            <div class="method-head">
+              <span class="method-icon" aria-hidden="true"><svg class="ico"><use href="#i-xcode"/></svg></span>
+              <div>
+                <h3 data-i18n="signing.1.title">Xcode</h3>
+                <p class="method-sub" data-i18n="signing.1.subtitle">The classic</p>
+              </div>
+            </div>
+            <p data-i18n="signing.1.body">If you already use Xcode, this is the smoothest path. iChaos borrows your account and quietly handles the rest.</p>
+            <ul class="tag-list">
+              <li data-i18n="signing.1.tag1">No passwords asked</li>
+              <li data-i18n="signing.1.tag2">Works with more apps</li>
+              <li data-i18n="signing.1.tag3">Zero friction</li>
+            </ul>
+          </article>
+          <article class="method-card method-card--violet">
+            <div class="method-head">
+              <span class="method-icon" aria-hidden="true"><svg class="ico"><use href="#i-key"/></svg></span>
+              <div>
+                <h3 data-i18n="signing.2.title">Anisette</h3>
+                <p class="method-sub" data-i18n="signing.2.subtitle">Just you and your Mac</p>
+              </div>
+            </div>
+            <p data-i18n="signing.2.body">Sign in once and you're set. Everything happens on your Mac, without depending on anyone else.</p>
+            <ul class="tag-list">
+              <li data-i18n="signing.2.tag1">On your Mac</li>
+              <li data-i18n="signing.2.tag2">Fast &amp; private</li>
+              <li data-i18n="signing.2.tag3">Your own space</li>
+            </ul>
+          </article>
+          <article class="method-card method-card--sunset">
+            <div class="method-head">
+              <span class="method-icon" aria-hidden="true"><svg class="ico"><use href="#i-network"/></svg></span>
+              <div>
+                <h3 data-i18n="signing.3.title">Remote</h3>
+                <p class="method-sub" data-i18n="signing.3.subtitle">A change of scenery</p>
+              </div>
+            </div>
+            <p data-i18n="signing.3.body">Great if you'd rather use a remote server. Your account and apps stay yours, in their own separate space.</p>
+            <ul class="tag-list">
+              <li data-i18n="signing.3.tag1">Pick your server</li>
+              <li data-i18n="signing.3.tag2">Totally independent</li>
+              <li data-i18n="signing.3.tag3">No strings</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="also-panel">
+          <span class="feature-icon tint-sunset" aria-hidden="true"><svg class="ico"><use href="#i-download"/></svg></span>
+          <div>
+            <h3 data-i18n="signing.extraTitle">And a couple of shortcuts</h3>
+            <p data-i18n="signing.extraBody">Ad-hoc mode exports an IPA without installing it, and Normal Install drops in an already-signed app untouched. There's a command line version too, if you like living in the terminal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="screens.eyebrow">Screenshots</span></p>
+          <h2 id="screens-title" data-i18n="screens.title">Looks good. Feels easy.</h2>
+          <p data-i18n="screens.lead">An interface you get at first glance. Open, choose, install — and if anything needs your attention, it says so clearly.</p>
+        </header>
+
+        <div class="showcase-grid">
+          <figure class="shot-card">
+            <img src="assets/screenshots/install.webp" width="1280" height="905" loading="lazy" decoding="async" alt="The iChaos Install screen on macOS." data-i18n-attr="alt:screens.1.alt">
+            <figcaption>
+              <strong data-i18n="screens.1.title">Install</strong>
+              <span data-i18n="screens.1.body">Pick your IPA and let iChaos do the rest.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshots/sources.webp" width="1280" height="905" loading="lazy" decoding="async" alt="The iChaos Sources screen with added AltStore, SideStore and LiveContainer sources and a browsable app catalog." data-i18n-attr="alt:screens.2.alt">
+            <figcaption>
+              <strong data-i18n="screens.2.title">Sources</strong>
+              <span data-i18n="screens.2.body">Find new apps without leaving home.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshots/apps.webp" width="1280" height="905" loading="lazy" decoding="async" alt="The iChaos Apps screen showing the selected device, automatic renewal, sponsor-only JIT and installed apps with their expiry dates." data-i18n-attr="alt:screens.3.alt">
+            <figcaption>
+              <strong data-i18n="screens.3.title">Apps</strong>
+              <span data-i18n="screens.3.body">Your apps and their expiry, clear as day.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="assets/screenshots/settings.webp" width="1280" height="905" loading="lazy" decoding="async" alt="The iChaos Settings screen with the sponsor card and sponsorship accounts first, followed by the General section." data-i18n-attr="alt:screens.4.alt">
+            <figcaption>
+              <strong data-i18n="screens.4.title">Settings</strong>
+              <span data-i18n="screens.4.body">Everything your way, without endless menus.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--download" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="download.eyebrow">Get started</span></p>
+          <h2 id="download-title" data-i18n="download.title">You're one click away.</h2>
+          <p data-i18n="download.lead">Download iChaos, open it and connect your iPhone, iPad or Mac. The rest is a breeze.</p>
+        </header>
+
+        <div class="download-grid">
+          <article class="panel download-panel">
+            <div class="download-head">
+              <img src="assets/icon-256.png" width="78" height="78" alt="" loading="lazy">
+              <div>
+                <h3 data-i18n="download.appTitle">iChaos for Mac</h3>
+                <p data-i18n="download.appMeta">Free · macOS 14+ · Apple silicon</p>
+              </div>
+            </div>
+            <p data-i18n="download.intro">No accounts, no ads, no surprises. Everything that's yours stays on your Mac.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="https://github.com/YanxReal/iChaos/releases/latest" data-release-link>
+                <span class="btn-orb" aria-hidden="true"><svg class="ico"><use href="#i-download"/></svg></span>
+                <span data-i18n="download.button">Download for macOS</span>
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/YanxReal/iChaos/releases" data-i18n="download.releaseNotes">See what's new</a>
+            </div>
+            <p class="note"><span data-release-label data-i18n="download.latestFallback">Latest version on GitHub</span> · <a href="https://github.com/YanxReal/iChaos" data-i18n="download.repo">Public download page</a></p>
+            <hr class="panel-rule">
+            <h3 data-i18n="download.reqTitle">Requirements</h3>
+            <ul class="check-list">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n-html="download.req1"><strong>macOS 14 Sonoma</strong> or later on an <strong>Apple silicon Mac</strong></span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n-html="download.req2"><strong>Xcode</strong> only if you choose Xcode signing (iChaos tells you what's missing)</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n-html="download.req3"><strong>Your Apple ID</strong> only if you choose to sign with your account</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n-html="download.req4"><strong>Your iPhone or iPad</strong> unlocked and trusting this Mac</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n-html="download.req5"><strong>Decrypted IPAs</strong> — App Store ones can't be re-signed</span></li>
+            </ul>
+          </article>
+
+          <article class="panel steps-panel" aria-labelledby="steps-title">
+            <h3 id="steps-title" data-i18n="download.stepsTitle">Install in three steps</h3>
+            <ol class="steps">
+              <li>
+                <h4 data-i18n="download.step1Title">Download and open</h4>
+                <p data-i18n-html="download.step1Body">Download the latest DMG or ZIP from GitHub Releases, open it and move <strong>iChaos</strong> into Applications.</p>
+              </li>
+              <li>
+                <h4 data-i18n="download.step2Title">Open it the first time</h4>
+                <p data-i18n-html="download.step2Body">Release builds are ad-hoc signed and not notarized. If macOS blocks the first launch, allow it in <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>, or clear the quarantine flag in Terminal:</p>
+                <div class="code-block">
+                  <code id="quarantine-command">xattr -dr com.apple.quarantine /Applications/iChaos.app</code>
+                  <button class="copy-btn" type="button" data-copy="#quarantine-command" aria-label="Copy command" data-i18n-attr="aria-label:download.copyAria">
+                    <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
+                    <span class="copy-label" data-i18n="download.copy">Copy</span>
+                  </button>
+                </div>
+                <p class="steps-extra" data-i18n-html="download.step2Extra">If macOS still says the app is damaged, clear all extended attributes with <code>xattr -cr /Applications/iChaos.app</code> and open it again.</p>
+                <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+              </li>
+              <li>
+                <h4 data-i18n="download.step3Title">Pick an IPA and go</h4>
+                <p data-i18n-html="download.step3Body">Open iChaos, choose your IPA, pick a signing method and press install. For LiveContainer, use <strong>Install + refresh menu</strong> and pair it from <strong>Settings → LiveContainer</strong>.</p>
+              </li>
+            </ol>
+            <p class="note" data-i18n-html="download.note">Need more detail? Check the <a href="#faq">FAQ</a> or <a href="https://github.com/YanxReal/iChaos/issues">open an issue</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <div class="support-panel">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="support.eyebrow">Support iChaos</span></p>
+            <h2 id="support-title" data-i18n="support.title">Help iChaos keep growing.</h2>
+            <p data-i18n="support.body1">No ads, no forced subscriptions, no fine print. iChaos is an independent project made with care — if it makes your life easier, a voluntary contribution helps it keep getting better every day.</p>
+            <p data-i18n="support.body2">Sponsors can also appear inside the app and show off their support. Thank you for being part of it.</p>
+            <p class="support-note" data-i18n="support.tierNote">What you get depends on the tier you choose on GitHub Sponsors or Patreon.</p>
+          </div>
+          <div class="support-actions">
+            <a class="btn btn--support" href="https://github.com/sponsors/YanxReal"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span data-i18n="support.github">Sponsor on GitHub</span></a>
+            <a class="btn btn--ghost" href="https://www.patreon.com/YanxReal" data-i18n="support.patreon">Support on Patreon</a>
+          </div>
+        </div>
+
+        <div class="resource-grid">
+          <a class="resource-card" href="https://github.com/YanxReal/iChaos/releases/latest">
+            <span class="feature-icon tint-blue" aria-hidden="true"><svg class="ico"><use href="#i-download"/></svg></span>
+            <span><strong data-i18n="resources.1.title">Latest release</strong><small data-i18n="resources.1.body">Grab it and see what's new.</small></span>
+            <svg class="ico resource-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a class="resource-card" href="https://github.com/YanxReal/iChaos/issues">
+            <span class="feature-icon tint-sunset" aria-hidden="true"><svg class="ico"><use href="#i-issue"/></svg></span>
+            <span><strong data-i18n="resources.2.title">Tell us what's wrong</strong><small data-i18n="resources.2.body">A bug? An idea? We're listening.</small></span>
+            <svg class="ico resource-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a class="resource-card" href="#faq">
+            <span class="feature-icon tint-violet" aria-hidden="true"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+            <span><strong data-i18n="resources.3.title">Updates</strong><small data-i18n="resources.3.body">How to keep iChaos fresh without lifting a finger.</small></span>
+            <svg class="ico resource-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a class="resource-card" href="#features">
+            <span class="feature-icon tint-mint" aria-hidden="true"><svg class="ico"><use href="#i-bolt"/></svg></span>
+            <span><strong data-i18n="resources.4.title">LiveContainer</strong><small data-i18n="resources.4.body">Renew your apps straight from your iPhone.</small></span>
+            <svg class="ico resource-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="faq.eyebrow">Questions</span></p>
+          <h2 id="faq-title" data-i18n="faq.title">Good to know.</h2>
+        </header>
+
+        <div class="faq-list">
+          <details name="faq">
+            <summary><span data-i18n="faq.q1">Will it work on my Mac?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a1">If you have an Apple silicon Mac (M1 or later) running macOS 14 Sonoma or newer, you're good to go. It installs on iPhone and iPad over USB, and on the Mac itself as a «Designed for iPad» app.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q2">Which signing method should I pick?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a2">If you already use Xcode, that's the most direct route. If you'd rather sign with your Apple ID and skip Xcode, choose Anisette (local or remote). And if you just want to export or install an already-signed IPA, go for Ad-hoc or Normal Install. Switch whenever you like.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q3">Is my password safe?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a3">Yes. Your password and verification code are only asked for at that moment and are never saved or written to logs. Your sessions, certificates and keys stay on your Mac; if you use Remote mode, it only talks to the server you pick.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q4">What are Sources and LiveContainer?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a4">Sources is your app shop window: browse AltStore and SideStore, add sources and send anything you like straight to Install. The redesigned LiveContainer tweak lets you renew apps, control the local JIT server, copy its URL and UDID, request JIT for eligible apps and long-press to uninstall.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q5">Why does macOS warn me the first time?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a5">Because iChaos is an independent project and isn't notarized by Apple yet. If macOS stops you, open System Settings → Privacy &amp; Security and choose «Open Anyway». You only need to do it once.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q6">How do updates work?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a6">iChaos checks for a new version every day and lets you know. Whenever you like, hit «Check for Updates»; you'll see what's new and can install it without leaving the app. It never installs anything behind your back.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q7">Where does my data live?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a7">On your Mac, in iChaos's data folder. You can open it with one click from Settings. Your signed apps, profiles and renewal copies live there — nothing is uploaded to the cloud.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q8">How can I help?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a8">Drop by the public repo, tell us about bugs or ideas clearly, and try out sources and LiveContainer. And if you'd like to support the project, GitHub Sponsors or Patreon are the best way.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q9">Can I enable JIT from LiveContainer?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a9">Yes — with an active sponsor account verified in Settings → Sponsorship. The LiveContainer tweak can control the local JIT server and request JIT for any app signed with get-task-allow while the Mac stays paired and the device is reachable over USB or local Wi-Fi. No cloud server is involved.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span data-i18n="faq.q10">Will re-signing break my app's permissions?</span><span class="faq-icon" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p data-i18n="faq.a10">iChaos reads the original entitlements before patching and carries them over on Xcode, Anisette, Remote and Ad-hoc. App Groups, Keychain groups and get-task-allow are adapted to your team, and the advanced editor lets you review or change individual permissions or supply a custom plist.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="iChaos home" data-i18n-attr="aria-label:brand.home">
+          <img src="assets/icon-256.png" width="38" height="38" alt="" loading="lazy">
+          <span>iChaos</span>
+        </a>
+        <p data-i18n="footer.tagline">Your iOS apps, always ready. Right from your Mac.</p>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.product">Product</h2>
+        <ul>
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#screens" data-i18n="nav.screens">Screenshots</a></li>
+          <li><a href="#signing" data-i18n="nav.signing">Signing</a></li>
+          <li><a href="#download" data-i18n="nav.download">Download</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.support">Support</h2>
+        <ul>
+          <li><a href="https://github.com/sponsors/YanxReal" data-i18n="support.github">Sponsor on GitHub</a></li>
+          <li><a href="https://www.patreon.com/YanxReal" data-i18n="support.patreon">Support on Patreon</a></li>
+          <li><a href="https://github.com/YanxReal/iChaos/releases" data-i18n="download.releaseNotes">See what's new</a></li>
+          <li><a href="https://github.com/YanxReal/iChaos/issues" data-i18n="resources.2.title">Tell us what's wrong</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footer.more">Explore</h2>
+        <ul>
+          <li><a href="https://github.com/YanxReal/iChaos" data-i18n="download.repo">Public download page</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="#home" data-i18n="footer.top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p><span data-i18n="footer.legal">iChaos is an independent, unofficial project and is not affiliated with Apple, SideStore, AltStore, LiveContainer or Xcode.</span> <span data-i18n="footer.copyright">© 2026 YanxReal. All rights reserved.</span></p>
+    </div>
+  </footer>
+</body>
+</html>
