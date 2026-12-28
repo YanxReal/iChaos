@@ -197,6 +197,7 @@ iChaos is an independent project with no ads, required accounts or paid tier. Sp
 
 - [GitHub Sponsors](https://github.com/sponsors/YanxReal) — monthly or one-time
 - [Patreon](https://www.patreon.com/YanxReal)
+- [Discord](https://discord.gg/Mzn8PTGrgx) — community, support and discussion
 
 The shared sponsor card in **Settings**, **About iChaos** and step 2 of **Install** links to both pages and to the official site, [`yanxreal.github.io/iChaos/`](https://yanxreal.github.io/iChaos/). Sponsorship verification is optional: open **Settings → Sponsorship**, sign in with GitHub or Patreon in your default browser, and iChaos checks for an active membership. The session is stored encrypted and bound to this Mac; while a membership is verified active, the support card switches to a thank-you card and the sponsor-only **JIT** section in **Apps** unlocks. Signing out deletes the session. Everything else works without an account.
 
